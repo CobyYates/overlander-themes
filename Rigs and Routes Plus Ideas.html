@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rigs and Routes Plus Ideas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap">
+<style>
+/* VOICE work: a review sheet shown to a co-founder
+   IDEA a trail-head permit board: each feature is a permit line you tick, adjust and sign off
+   PICTURE live review meter up top, and a working photo manager demo
+   COLOUR white/deep forest ground, forest ink, rust for Plus, slate for Business
+   TYPE Barlow Condensed display + Barlow text
+   LAYOUT sticky tally bar, meter band, one column of grouped cards, plan preview table last */
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f4ef,#121a15);--card:light-dark(#fff,#1b261f);--ink:light-dark(#18261c,#e8ece4);
+--muted:light-dark(#55635a,#a3b0a7);--line:light-dark(#dde2d8,#2f3b32);--forest:light-dark(#2f5e43,#8cc4a2);
+--rust:light-dark(#a04b1c,#ee8d5f);--rustbg:light-dark(#f7e8dc,#3a2519);--slate:light-dark(#2e5b7a,#8fbcdc);--slatebg:light-dark(#e2edf4,#1a2b38);
+--ok:light-dark(#2f7a4a,#7fd19c);--okbg:light-dark(#e3f1e7,#1e3426);
+--d:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;--b:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;accent-color:var(--rust)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--b);overflow-x:clip}
+h1,h2,h3{font-family:var(--d);margin:0;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(32px,6vw,48px);letter-spacing:-.01em}
+h2{font-size:26px;color:var(--forest)}
+h3{font-size:21px}
+p{margin:0}
+.wrap{max-width:880px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px))}
+.bar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding-block:10px}
+.tally{font-weight:600;font-variant-numeric:tabular-nums;display:flex;gap:14px;flex-wrap:wrap}
+.tally b{color:var(--rust)}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+button{font:600 15px var(--b);min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--forest)}
+button.pri{background:var(--forest);color:var(--card);border-color:var(--forest)}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--rust);outline-offset:2px}
+.hero{padding-block:28px 8px;display:grid;gap:18px}
+.hero p{color:var(--muted);max-width:62ch}
+.meter{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:14px}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:12px}
+.num{display:grid}
+.num strong{font:700 clamp(34px,6vw,46px)/1 var(--d);font-variant-numeric:tabular-nums}
+.num span{color:var(--muted);font-size:14px}
+.track{display:flex;height:14px;border-radius:99px;overflow:hidden;background:var(--line)}
+.track i{display:block;height:100%;transition:width .3s}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--muted)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--c)}
+.price{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:15px}
+.price label{display:flex;gap:6px;align-items:center;font-weight:600}
+.price input{width:6.5em}
+section.grp{display:grid;gap:12px;padding-block:22px 6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:10px}
+.card.on{border-color:color-mix(in srgb,var(--rust) 45%,var(--line))}
+.top{display:flex;gap:12px;align-items:flex-start}
+.top input[type=checkbox]{width:22px;height:22px;margin:2px 0 0;flex:none}
+.top .t{flex:1;display:grid;gap:2px}
+.top .t label{font-weight:600;font-size:17px;cursor:pointer}
+.top .t small{color:var(--muted);font-size:14px}
+.pill{font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;white-space:nowrap;align-self:flex-start;border:1px solid var(--line);color:var(--muted)}
+.pill.ok{background:var(--okbg);color:var(--ok);border-color:transparent}
+.pill.ch{background:var(--rustbg);color:var(--rust);border-color:transparent}
+.pill.new{background:var(--slatebg);color:var(--slate);border-color:transparent}
+.lims{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:10px}
+.lim{display:grid;gap:4px;font-size:14px;font-weight:600;color:var(--muted)}
+.lim.p{color:var(--rust)}.lim.bz{color:var(--slate)}
+input[type=text],input[type=number],textarea{font:16px var(--b);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;width:100%;min-height:44px}
+.lim.p input{border-color:color-mix(in srgb,var(--rust) 40%,var(--line))}
+.lim.bz input{border-color:color-mix(in srgb,var(--slate) 40%,var(--line))}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row .reset{font-weight:500;font-size:14px;min-height:36px;color:var(--muted)}
+button.conf[aria-pressed=true]{background:var(--okbg);color:var(--ok);border-color:var(--ok)}
+.why{font-size:15px;color:var(--muted);border-left:3px solid var(--line);padding-left:10px}
+details summary{cursor:pointer;font-size:14px;color:var(--muted);font-weight:600;min-height:32px}
+textarea{min-height:64px;resize:vertical;margin-top:6px}
+.q{background:var(--slatebg);border-radius:10px;padding:12px 14px;display:grid;gap:8px}
+.q b{font-size:15px}
+.q legend{float:left;width:100%;padding:0;margin-bottom:4px}
+.q label{display:flex;gap:10px;align-items:flex-start;font-size:15px;cursor:pointer;padding:4px 0}
+.q input{width:20px;height:20px;margin:1px 0 0;flex:none}
+.q em{font-style:normal;color:var(--muted)}
+.demo{border:1px dashed var(--line);border-radius:10px;padding:12px;display:grid;gap:10px}
+.demo .hd{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;font-size:15px}
+.demo .hd b{font-variant-numeric:tabular-nums}
+.ph{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
+.ph figure{margin:0;position:relative;aspect-ratio:4/3;border-radius:6px;overflow:hidden;background:var(--line)}
+.ph svg{display:block;width:100%;height:100%}
+.ph button{position:absolute;top:3px;right:3px;min-height:26px;width:26px;padding:0;border-radius:50%;font-size:15px;line-height:1;background:rgba(0,0,0,.6);color:#fff;border:0}
+.ph .empty{border:1px dashed var(--line);background:transparent}
+.msg{font-size:14px;color:var(--rust);min-height:1.4em}
+.plan{padding-block:26px 50px;display:grid;gap:12px}
+.scroll{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--d);font-size:17px}
+td.f{color:var(--muted)}td.pp{color:var(--rust);font-weight:600}td.bb{color:var(--slate);font-weight:600}
+tr.g td{background:var(--bg);font-family:var(--d);font-weight:700;font-size:16px;color:var(--forest)}
+.note{font-size:14px;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+@media(prefers-reduced-motion:reduce){.track i,.toast{transition:none}}
+@media(max-width:600px){.acts button{min-height:40px;padding:0 10px;font-size:14px}.bar .wrap{gap:6px}table{font-size:13px}th,td{padding:6px 6px}.tally{gap:10px;font-size:15px}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap">
+  <div class="tally" aria-live="polite"><span><b id="tInc">0</b> in Plus</span><span><b id="tRev">0</b> of <span id="tTot">0</span> reviewed</span></div>
+  <div class="acts">
+    <button type="button" class="pri" id="cpClick">Copy for ClickUp</button>
+    <button type="button" id="cpText">Copy summary</button>
+    <button type="button" id="rst">Reset</button>
+  </div>
+</div></div>
+
+<main class="wrap">
+  <header class="hero">
+    <h1>Rigs and Routes Plus Ideas</h1>
+    <p>Everything a paid plan could include. Tick what belongs in Plus, adjust the Free and Plus limits, then confirm each one. Joining and running groups stays free. Your choices save in this browser; use Copy to send them back.</p>
+    <div class="meter">
+      <div class="nums">
+        <div class="num"><strong id="nInc">0</strong><span>features in Plus</span></div>
+        <div class="num"><strong id="nConf">0</strong><span>confirmed as is</span></div>
+        <div class="num"><strong id="nCh">0</strong><span>limits changed</span></div>
+        <div class="num"><strong id="nQ">0</strong><span>open questions</span></div>
+      </div>
+      <div class="track" aria-hidden="true"><i id="bConf" style="background:var(--ok)"></i><i id="bCh" style="background:var(--rust)"></i></div>
+      <div class="legend"><span style="--c:var(--ok)">Confirmed</span><span style="--c:var(--rust)">Changed</span><span style="--c:var(--line)">Not reviewed yet</span></div>
+      <div class="price">
+        <label for="pPlus">Plus price $<input type="text" id="pPlus" value="3 to 5"></label>
+        <label for="pBiz">Business price $<input type="text" id="pBiz" value="10 to 20"></label>
+        <span class="note">per month</span>
+      </div>
+    </div>
+  </header>
+
+  <div id="groups"></div>
+
+  <section class="plan" aria-labelledby="h-plan">
+    <h2 id="h-plan">Plan preview</h2>
+    <p class="note">Built from the features ticked above, with your current limits.</p>
+    <div class="scroll"><table id="plan"></table></div>
+  </section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const G=[
+ {n:"Garage and photos",items:[
+  {id:"rigs",name:"More rigs in the garage",free:"2 rigs",plus:"unlimited"},
+  {id:"photos",name:"Photos per rig, listing and expedition",free:"20 each",plus:"40 each",isNew:1,demo:1,
+   why:"Every member gets a photo manager that shows all their photos on an item, so they can remove some to make room when they hit the limit."},
+  {id:"timeline",name:"Build timeline on a rig (mods, dates, costs)",free:"10 entries",plus:"unlimited, with receipts"},
+  {id:"badge",name:"Supporter badge on profile, posts and listings",free:"none",plus:"badge"},
+  {id:"profile",name:"Profile extras (mobile banner, pinned rig, custom link list)",free:"photo and cover",plus:"all extras"}]},
+ {n:"Buying and selling",items:[
+  {id:"listings",name:"Listings",free:"3 active at a time",plus:"15 active at a time",isNew:1,
+   why:"A low free cap keeps the marketplace from filling with dealer inventory, and nudges sellers with lots of vehicles toward Business.",
+   q:{key:"listCount",t:"How should the listing limit count?",o:[
+    ["active","Active at a time",'Recommended. Sold or expired listings free up a slot, so a casual seller is never stuck.'],
+    ["month","New listings per month",'Stops rapid relisting, but a seller who sells fast waits for the next month.'],
+    ["total","Total ever",'Simplest to explain, but punishes long-time members and feels like a trial.']]}},
+  {id:"bump",name:"Bump a listing back to the top of browse",free:"none",plus:"1 per listing per week"},
+  {id:"stats",name:"Listing stats (views, saves, messages)",free:"view count",plus:"full stats by day"},
+  {id:"saved",name:"Saved searches with new listing alerts",free:"3, daily digest",plus:"unlimited, instant"},
+  {id:"wanted",name:"Wanted ads, and how long they stay up",free:"1 for 30 days",plus:"5 for 90 days"},
+  {id:"history",name:"Price history on any listing",free:"current price",plus:"every change"}]},
+ {n:"Maps and expeditions",items:[
+  {id:"offline",name:"Offline map areas",free:"1 area",plus:"10 larger areas"},
+  {id:"layers",name:"Extra map layers (satellite, topo, public land, MVUM)",free:"street and terrain",plus:"every layer"},
+  {id:"gpx",name:"GPX and KML export of routes and recorded tracks",free:"your own routes",plus:"any public route"},
+  {id:"tracks",name:"Trip recording history",free:"last 10 tracks",plus:"unlimited"},
+  {id:"private",name:"Private expeditions",free:"3 private",plus:"unlimited"},
+  {id:"live",name:"Live location sharing length",free:"up to 24 hours",plus:"whole trip"},
+  {id:"book",name:"Printable trip book (route, days, stops, check-ins)",free:"none",plus:"any of your trips"}]},
+ {n:"Gear",items:[
+  {id:"gearlist",name:"Gear checklist templates",free:"3",plus:"unlimited, shareable"},
+  {id:"drops",name:"Price drop alerts on gear guide products",free:"none",plus:"any product"},
+  {id:"compare",name:"Side by side product compare",free:"2 products",plus:"4, saved"}]},
+ {n:"Community",items:[
+  {id:"files",name:"Larger files on messages, comments and chat",free:"10 MB",plus:"50 MB"},
+  {id:"events",name:"Scheduled and recurring events",free:"one-off events",plus:"repeats and scheduled publish"},
+  {id:"ads",name:"No ads anywhere on the site",free:"ads shown",plus:"ad free"}]},
+ {n:"Business tier",items:[
+  {id:"bizpage",name:"Business page (shop, installer, outfitter, dealer)",free:"none",plus:"none",biz:"page with logo, hours, map and reviews",bizOnly:1},
+  {id:"bizlist",name:"Business vehicle and parts listings",free:"not allowed (personal sellers only)",plus:"not allowed",biz:"25 active listings, Business badge, bulk edit",bizOnly:1,isNew:1,
+   why:"Listing as a business is a paid feature, so dealers and shops get room for inventory without crowding out personal sellers.",
+   q:{key:"bizRule",t:"How strict should the business rule be?",o:[
+    ["must","Businesses must use the Business tier",'Recommended. Clear rule, easy to moderate with a report button.'],
+    ["soft","Businesses may use Free or Plus limits",'Lower friction for tiny shops, but harder to tell who is a business.']]}}]}
+];
+const ALL=G.flatMap(g=>g.items),KEY="rr-plus-review-v2";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const def=()=>({items:Object.fromEntries(ALL.map(i=>[i.id,{inc:i.isNew||i.bizOnly?1:0,free:i.free,plus:i.plus,biz:i.biz||"",conf:0,note:""}])),q:{listCount:"",bizRule:""},price:{plus:"3 to 5",biz:"10 to 20"},photos:17});
+let S=def();
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.items){S={...S,...s,items:{...S.items,...s.items},q:{...S.q,...s.q},price:{...S.price,...s.price}}}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const changed=i=>{const v=S.items[i.id];return v.free!==i.free||v.plus!==i.plus||(i.biz&&v.biz!==i.biz)};
+const status=i=>changed(i)?"ch":S.items[i.id].conf?"ok":"";
+const lim=(i,k,lab,cls)=>`<label class="lim ${cls}" for="${i.id}-${k}">${lab}<input type="text" id="${i.id}-${k}" data-id="${i.id}" data-k="${k}" value="${esc(S.items[i.id][k])}"></label>`;
+const card=i=>{const v=S.items[i.id];return `<article class="card${v.inc?" on":""}" id="c-${i.id}">
+ <div class="top"><input type="checkbox" id="${i.id}-inc" data-id="${i.id}" data-k="inc"${v.inc?" checked":""}>
+ <div class="t"><label for="${i.id}-inc">${esc(i.name)}</label><small>${i.bizOnly?"Tick to include in the Business tier":"Tick to include in Plus"}</small></div>
+ <span class="pill" data-pill="${i.id}"></span></div>
+ <div class="lims">${lim(i,"free","Free","")}${i.bizOnly?lim(i,"biz","Business","bz"):lim(i,"plus","Plus","p")}</div>
+ ${i.why?`<p class="why">${esc(i.why)}</p>`:""}
+ ${i.demo?`<div class="demo" id="demo"></div>`:""}
+ ${i.q?`<fieldset class="q" style="border:0;margin:0"><legend><b>${esc(i.q.t)}</b></legend>${i.q.o.map(o=>`<label><input type="radio" name="${i.q.key}" value="${o[0]}"${S.q[i.q.key]===o[0]?" checked":""}><span><b>${esc(o[1])}</b><br><em>${esc(o[2])}</em></span></label>`).join("")}</fieldset>`:""}
+ <div class="row"><button type="button" class="conf" data-conf="${i.id}" aria-pressed="${v.conf?"true":"false"}">${v.conf?"Confirmed":"Confirm limits"}</button><button type="button" class="reset" data-reset="${i.id}">Restore original</button></div>
+ <details${v.note?" open":""}><summary>Notes</summary><textarea id="${i.id}-note" data-id="${i.id}" data-k="note" aria-label="Notes for ${esc(i.name)}">${esc(v.note)}</textarea></details>
+</article>`};
+const gEl=document.getElementById("groups");
+gEl.innerHTML=G.map((g,n)=>`<section class="grp" aria-labelledby="g${n}"><h2 id="g${n}">${esc(g.n)}</h2>${g.items.map(card).join("")}</section>`).join("");
+
+/* photo manager demo */
+const hue=n=>{let s=(n+3)*16807%2147483647;return [s%360,(s>>3)%40+30]};
+const thumb=n=>{const [h,l]=hue(n);return `<svg viewBox="0 0 40 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="40" height="30" fill="hsl(${(h%60)+180} 45% ${l+30}%)"/><path d="M0 22 L12 12 L20 18 L30 8 L40 16 V30 H0Z" fill="hsl(${(h%50)+80} 25% ${l}%)"/><rect x="${8+n%14}" y="21" width="12" height="5" rx="1.5" fill="hsl(${h} 50% 40%)"/><circle cx="${11+n%14}" cy="26.5" r="1.8" fill="#222"/><circle cx="${18+n%14}" cy="26.5" r="1.8" fill="#222"/></svg>`};
+const maxOf=s=>{const m=String(s).match(/\d+/);return m?Math.min(+m[0],60):20};
+const demo=()=>{const d=document.getElementById("demo");if(!d)return;const mx=maxOf(S.items.photos.free);S.photos=Math.min(S.photos,mx);
+ const cells=[];for(let k=0;k<mx;k++)cells.push(k<S.photos?`<figure>${thumb(k)}<button type="button" data-rm="${k}" aria-label="Remove photo ${k+1}">×</button></figure>`:`<figure class="empty" aria-hidden="true"></figure>`);
+ d.innerHTML=`<div class="hd"><span>Photo manager preview, sample rig: <b>${S.photos} of ${mx}</b> photos</span><button type="button" id="addPh"${S.photos>=mx?" disabled":""}>Add photo</button></div><div class="ph">${cells.join("")}</div><p class="msg" id="phMsg">${S.photos>=mx?`Limit reached. Remove a photo to add another, or upgrade to Plus for ${esc(S.items.photos.plus)}.`:""}</p>`};
+
+const pill=i=>{const p=document.querySelector(`[data-pill="${i.id}"]`),s=status(i);p.className="pill"+(s==="ok"?" ok":s==="ch"?" ch":i.isNew?" new":"");p.textContent=s==="ok"?"Confirmed":s==="ch"?"Changed":i.isNew?"New idea":"Not reviewed"};
+const plan=()=>{const pp=esc(S.price.plus),bp=esc(S.price.biz);let h=`<thead><tr><th>Feature</th><th>Free</th><th>Plus $${pp}</th><th>Business $${bp}</th></tr></thead><tbody>`;
+ G.forEach(g=>{const r=g.items.filter(i=>S.items[i.id].inc);if(!r.length)return;h+=`<tr class="g"><td colspan="4">${esc(g.n)}</td></tr>`;
+  r.forEach(i=>{const v=S.items[i.id];h+=`<tr><td>${esc(i.name)}</td><td class="f">${esc(v.free)}</td><td class="pp">${esc(i.bizOnly?v.plus:v.plus)}</td><td class="bb">${esc(i.bizOnly?v.biz:"everything in Plus")}</td></tr>`})});
+ const q=[];const lc=G[1].items[0].q.o.find(o=>o[0]===S.q.listCount),br=G[5].items[1].q.o.find(o=>o[0]===S.q.bizRule);
+ h+=`<tr class="g"><td colspan="4">Decisions</td></tr><tr><td>Listing limit counts</td><td colspan="3">${lc?esc(lc[1]):"Not decided"}</td></tr><tr><td>Business rule</td><td colspan="3">${br?esc(br[1]):"Not decided"}</td></tr></tbody>`;
+ document.getElementById("plan").innerHTML=h};
+const tally=()=>{const tot=ALL.length,inc=ALL.filter(i=>S.items[i.id].inc&&!i.bizOnly).length,ok=ALL.filter(i=>status(i)==="ok").length,ch=ALL.filter(i=>status(i)==="ch").length,oq=Object.values(S.q).filter(v=>!v).length;
+ const set=(id,v)=>document.getElementById(id).textContent=v;set("tInc",inc);set("tRev",ok+ch);set("tTot",tot);set("nInc",inc);set("nConf",ok);set("nCh",ch);set("nQ",oq);
+ document.getElementById("bConf").style.width=ok/tot*100+"%";document.getElementById("bCh").style.width=ch/tot*100+"%"};
+const refresh=()=>{ALL.forEach(i=>{pill(i);document.getElementById("c-"+i.id).classList.toggle("on",!!S.items[i.id].inc)});tally();plan();save()};
+
+gEl.addEventListener("input",e=>{const t=e.target,id=t.dataset.id,k=t.dataset.k;
+ if(t.type==="radio"){S.q[t.name]=t.value}
+ else if(id&&k){S.items[id][k]=k==="inc"?(t.checked?1:0):t.value;if(id==="photos"&&k==="free")demo()}
+ refresh()});
+gEl.addEventListener("change",e=>{if(e.target.type==="radio"){S.q[e.target.name]=e.target.value;refresh()}});
+gEl.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.conf){const v=S.items[b.dataset.conf];v.conf=v.conf?0:1;b.setAttribute("aria-pressed",v.conf?"true":"false");b.textContent=v.conf?"Confirmed":"Confirm limits";refresh()}
+ else if(b.dataset.reset){const i=ALL.find(x=>x.id===b.dataset.reset),v=S.items[i.id];v.free=i.free;v.plus=i.plus;v.biz=i.biz||"";["free","plus","biz"].forEach(k=>{const el=document.getElementById(i.id+"-"+k);if(el)el.value=v[k]});if(i.id==="photos")demo();refresh()}
+ else if(b.dataset.rm!==undefined){S.photos--;demo();save()}
+ else if(b.id==="addPh"){S.photos++;demo();save()}});
+["plus","biz"].forEach(k=>{const el=document.getElementById(k==="plus"?"pPlus":"pBiz");el.value=S.price[k];el.addEventListener("input",()=>{S.price[k]=el.value;refresh()})});
+
+const toast=m=>{const t=document.getElementById("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1600)};
+const decide=()=>{const lc=G[1].items[0].q.o.find(o=>o[0]===S.q.listCount),br=G[5].items[1].q.o.find(o=>o[0]===S.q.bizRule);return [`Listing limit counts: ${lc?lc[1]:"not decided"}`,`Business rule: ${br?br[1]:"not decided"}`]};
+const md=()=>{const L=[`# Rigs and Routes Plus Ideas`,``,`Plus: $${S.price.plus}/mo · Business: $${S.price.biz}/mo`,``];
+ G.forEach(g=>{L.push(`## ${g.n}`,``);g.items.forEach(i=>{const v=S.items[i.id],s=status(i);L.push(`- [${v.inc?"x":" "}] **${i.name}**`,`  - Free: ${v.free}`,i.bizOnly?`  - Business: ${v.biz}`:`  - Plus: ${v.plus}`,`  - [${s?"x":" "}] ${s==="ch"?"Changed":"Limits confirmed"}`);if(v.note)L.push(`  - Note: ${v.note.replace(/\n+/g," ")}`)});L.push(``)});
+ L.push(`## Decisions`,``,...decide().map(d=>`- ${d}`));return L.join("\n")};
+const txt=()=>{const L=[`Rigs and Routes Plus picks (Plus $${S.price.plus}/mo, Business $${S.price.biz}/mo)`];
+ G.forEach(g=>{const r=g.items.filter(i=>S.items[i.id].inc);if(!r.length)return;L.push(``,g.n);r.forEach(i=>{const v=S.items[i.id],s=status(i);L.push(`- ${i.name}: Free ${v.free}, ${i.bizOnly?"Business "+v.biz:"Plus "+v.plus}${s==="ch"?" (changed)":s==="ok"?" (confirmed)":""}${v.note?" — "+v.note.replace(/\n+/g," "):""}`)})});
+ L.push(``,...decide());return L.join("\n")};
+const copy=async(s,m)=>{try{await navigator.clipboard.writeText(s);toast(m)}catch(e){toast("Couldn't copy")}};
+document.getElementById("cpClick").addEventListener("click",()=>copy(md(),"Copied. In ClickUp type /md and paste"));
+document.getElementById("cpText").addEventListener("click",()=>copy(txt(),"Summary copied"));
+let armed=0;document.getElementById("rst").addEventListener("click",e=>{const b=e.currentTarget;if(!armed){armed=1;b.textContent="Tap again to reset";setTimeout(()=>{armed=0;b.textContent="Reset"},2500);return}
+ try{localStorage.removeItem(KEY)}catch(x){}location.reload()});
+
+demo();refresh();
+}
+</script>
+</body>
+</html>
